@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Smart | Trip Planner</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicons/favicon-16x16.png">
+  <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicons/favicon.ico">
+  <link rel="manifest" href="assets/img/favicons/manifest.json">
+  <meta name="msapplication-TileImage" content="assets/img/favicons/mstile-150x150.png">
+  <link href="assets/css/style.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+  <style>
+    .swal2-popup {
+      font-family: 'Poppins', sans-serif;
+      border-radius: 12px !important;
+    }
+
+    .swal2-title {
+      color: #2c3e50;
+    }
+
+    .swal2-html-container {
+      font-size: 1.1rem;
+    }
+
+    .swal2-confirm {
+      padding: 10px 25px !important;
+    }
+
+    .sitemap-boxes {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .box-content {
+      background: white;
+      border: 2px solid #0d6efd;
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+      width: 150px;
+      height: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .box-content:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .box-content i {
+      font-size: 1.5rem;
+      color: #0d6efd;
+      margin-bottom: 8px;
+    }
+
+    .box-content span,
+    .box-content a {
+      font-weight: 500;
+      color: #333;
+      text-decoration: none;
+    }
+
+    .box-content a:hover {
+      color: #0d6efd;
+      text-decoration: underline;
+    }
+
+    /* Level 1 - Home */
+    .box-l1 {
+      position: relative;
+      width: fit-content;
+      margin: 0 auto 30px;
+    }
+
+    /* Level 2 - Main Sections */
+    .box-level-2 {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .box-l2 {
+      position: relative;
+    }
+
+    /* Level 3 - Sub-sections */
+    .box-level-3 {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .box-l3-col {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      min-width: 180px;
+    }
+
+    /* Connector lines */
+    .connector-l1-l2 {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 20px;
+      background: #0d6efd;
+    }
+
+    .connector-l2-l3 {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 20px;
+      background: #0d6efd;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+      .box-level-2 {
+        gap: 15px;
+      }
+
+      .box-level-3 {
+        flex-wrap: wrap;
+      }
+
+      .box-l3-col {
+        min-width: 160px;
+      }
+
+      .box-content {
+        width: 130px;
+        height: 70px;
+        padding: 10px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .box-level-2 {
+        gap: 10px;
+      }
+
+      .box-l3-col {
+        min-width: 140px;
+      }
+
+      .box-content {
+        width: 120px;
+        height: 65px;
+        font-size: 0.9rem;
+      }
+
+      .box-content i {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+
+  <main class="main" id="top">
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top py-5 d-block"
+      data-navbar-on-scroll="data-navbar-on-scroll">
+      <div class="container"><a class="navbar-brand" href="index.html"><img src="assets/img/hero/travel-icon-215.png"
+            height="70" alt="logo" /><br><b class="text-black"></b></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span
+            class="navbar-toggler-icon"> </span></button>
+        <div class="collapse navbar-collapse border-top border-lg-0 mt-4 mt-lg-0" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-auto pt-2 pt-lg-0 font-base align-items-lg-center align-items-start">
+            <li class="nav-item px-3 px-xl-4"><a class="nav-link fw-medium" aria-current="page"
+                href="#service">Service</a></li>
+            <li class="nav-item px-3 px-xl-4"><a class="nav-link fw-medium" aria-current="page"
+                href="#destination">Destination</a></li>
+            <li class="nav-item px-3 px-xl-4"><a class="nav-link fw-medium" aria-current="page" href="#how-it-works">How
+                It
+                Works</a></li>
+            <li class="nav-item px-3 px-xl-4"><a class="nav-link fw-medium" aria-current="page"
+                href="#reviews">Reviews</a></li>
+            <li class="nav-item px-3 px-xl-4"><a class="nav-link fw-medium" aria-current="page" href="#about">About
+                Us</a>
+            </li>
+            <li class="nav-item px-3 px-xl-4"><a class="btn btn-outline-dark order-1 order-lg-0 fw-medium"
+                href="#contact">Contact</a></li>
+
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+
+
+    <section style="padding-top: 7rem;">
+      <div class="bg-holder" style="background-image:url(assets/img/hero/hero-bg.svg);">
+      </div>
+
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-5 col-lg-6 order-0 order-md-1 text-end">
+            <img class="pt-7 pt-md-0 hero-img" src="assets/img/hero/hero-img.png" alt="Travel Smart App Screenshot" />
+          </div>
+          <div class="col-md-7 col-lg-6 text-md-start text-center py-6">
+            <h4 class="fw-bold text-danger mb-3">Your Gateway to Pakistan's Hidden Gems</h4>
+            <h1 class="hero-title">Discover Pakistan Like Never Before</h1>
+            <p class="mb-4 fw-medium">
+              Travel Smart is Pakistan's premier travel planning platform, offering comprehensive guides to the
+              country's most breathtaking destinations. From the majestic peaks of the north to the golden beaches of
+              the south, we provide all the information you need for a perfect Pakistani adventure.<br
+                class="d-none d-xl-block" />
+              Our expert-curated guides include accommodation options, transportation details, and must-do activities
+              for each destination.
+            </p>
+            <div class="text-center text-md-start">
+              <a class="btn btn-primary btn-lg me-md-4 mb-3 mb-md-0 border-0 primary-btn-shadow" href="#destination"
+                role="button">
+                Explore Pakistani Destinations
+              </a>
+              <div class="w-100 d-block d-md-none"></div>
+              <a href="#!" role="button" data-bs-toggle="modal" data-bs-target="#popupVideo">
+                <span class="btn btn-danger round-btn-lg rounded-circle me-3 danger-btn-shadow">
+                  <img src="assets/img/hero/play.svg" width="15" alt="play icon" />
+                </span>
+              </a>
+              <span class="fw-medium">See Pakistan in 60 Seconds</span>
+              <div class="modal fade" id="popupVideo" tabindex="-1" aria-labelledby="popupVideo" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-lg">
+                  <div class="modal-content">
+                    <iframe class="rounded" style="width:100%;max-height:500px;" height="500px"
+                      src="https://www.youtube.com/embed/DHnHpHkwqs4?si=FJW9m8G9nbOkyXJv"
+                      title="Discover Pakistan - Travel Smart"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowfullscreen="allowfullscreen">
+                    </iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-5 pt-md-9" id="service">
+      <div class="container">
+        <div class="position-absolute z-index--1 end-0 d-none d-lg-block">
+          <img src="assets/img/category/shape.svg" style="max-width: 200px" alt="decorative shape" />
+        </div>
+        <div class="mb-7 text-center">
+          <h5 class="text-secondary">WHY CHOOSE TRAVEL SMART</h5>
+          <h3 class="fs-xl-10 fs-lg-8 fs-7 fw-bold font-cursive text-capitalize">Your Complete Pakistan Travel Companion
+          </h3>
+        </div>
+        <div class="row">
+          <div class="col-lg-3 col-sm-6 mb-6">
+            <div class="card service-card shadow-hover rounded-3 text-center align-items-center">
+              <div class="card-body p-xxl-5 p-4">
+                <img src="assets/img/category/icon1.png" width="75" alt="Local Insights" />
+                <h4 class="mb-3">Local Insights</h4>
+                <p class="mb-0 fw-medium">
+                  Get authentic Pakistani travel advice with our locally-sourced destination guides covering cultural
+                  norms, seasonal tips, and hidden spots.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6 mb-6">
+            <div class="card service-card shadow-hover rounded-3 text-center align-items-center">
+              <div class="card-body p-xxl-5 p-4">
+                <img src="assets/img/category/icon2.png" width="75" alt="Accommodation Finder" />
+                <h4 class="mb-3">Stay with Confidence</h4>
+                <p class="mb-0 fw-medium">
+                  Discover verified accommodation options across Pakistan - from luxury hotels in Lahore to cozy
+                  guesthouses in Hunza, all with honest reviews.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6 mb-6">
+            <div class="card service-card shadow-hover rounded-3 text-center align-items-center">
+              <div class="card-body p-xxl-5 p-4">
+                <img src="assets/img/category/icon3.png" width="75" alt="Transport Guide" />
+                <h4 class="mb-3">Seamless Transport</h4>
+                <p class="mb-0 fw-medium">
+                  Navigate Pakistan like a local with our detailed transport guides covering everything from PIA flights
+                  to intercity bus routes and ride-hailing apps.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6 mb-6">
+            <div class="card service-card shadow-hover rounded-3 text-center align-items-center">
+              <div class="card-body p-xxl-5 p-4">
+                <img src="assets/img/category/icon4.png" width="75" alt="Experiences" />
+                <h4 class="mb-3">Authentic Experiences</h4>
+                <p class="mb-0 fw-medium">
+                  Book unique Pakistani experiences - from guided hikes in the Karakoram to food tours in Karachi's
+                  Burns Road, all vetted by our team.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="pt-5" id="destination">
+      <div class="container">
+        <div class="position-absolute start-100 bottom-0 translate-middle-x d-none d-xl-block ms-xl-n4">
+          <img src="assets/img/dest/shape.svg" alt="destination" />
+        </div>
+        <div class="mb-7 text-center">
+          <h5 class="text-secondary">EXPLORE PAKISTAN</h5>
+          <h3 class="fs-xl-10 fs-lg-8 fs-7 fw-bold font-cursive text-capitalize">Top Destinations in Pakistan</h3>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="row mb-5">
+          <div class="col-md-6 mb-3">
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0"><i class="fas fa-search"></i></span>
+              <input type="text" id="search-input" class="form-control border-start-0"
+                placeholder="Search destinations...">
+            </div>
+          </div>
+          <div class="col-md-3 mb-3">
+            <select id="sort-select" class="form-select">
+              <option value="">Sort By</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="duration-short">Duration: Short to Long</option>
+              <option value="duration-long">Duration: Long to Short</option>
+              <option value="name-asc">Name: A-Z</option>
+              <option value="name-desc">Name: Z-A</option>
+            </select>
+          </div>
+          <div class="col-md-3 mb-3">
+            <select id="filter-select" class="form-select">
+              <option value="">Filter By</option>
+              <option value="trekking">Trekking</option>
+              <option value="cultural">Cultural</option>
+              <option value="beach">Beach</option>
+              <option value="historical">Historical</option>
+              <option value="winter">Winter Sports</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Destination Cards Container -->
+        <div class="row" id="destinations-container">
+          <!-- Cards will be loaded dynamically from JSON -->
+        </div>
+
+        <!-- View All Button -->
+        <div class="text-center mt-5">
+          <button id="view-all-btn" class="btn btn-primary btn-lg">View All Destinations</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="bookingModalLabel">Book Your Trip</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="booking-form" novalidate>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="destination-name" class="form-label">Destination</label>
+                  <input type="text" class="form-control" id="destination-name" readonly>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="package-price" class="form-label">Package Price</label>
+                  <input type="text" class="form-control" id="package-price" readonly>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="full-name" class="form-label">Full Name <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="full-name" required>
+                  <div class="invalid-feedback">Please enter your full name.</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                  <input type="email" class="form-control" id="email" required>
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="phone" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                  <input type="tel" class="form-control" id="phone" required>
+                  <div class="invalid-feedback">Please enter a valid phone number.</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="travelers" class="form-label">Number of Travelers <span
+                      class="text-danger">*</span></label>
+                  <select class="form-select" id="travelers" required>
+                    <option value="">Select</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5+</option>
+                  </select>
+                  <div class="invalid-feedback">Please select number of travelers.</div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="start-date" class="form-label">Start Date <span class="text-danger">*</span></label>
+                  <input type="date" class="form-control" id="start-date" required>
+                  <div class="invalid-feedback">Please select a start date.</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="end-date" class="form-label">End Date <span class="text-danger">*</span></label>
+                  <input type="date" class="form-control" id="end-date" required>
+                  <div class="invalid-feedback">Please select an end date.</div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="special-requests" class="form-label">Special Requests</label>
+                <textarea class="form-control" id="special-requests" rows="3"></textarea>
+              </div>
+              <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="terms" required>
+                <label class="form-check-label" for="terms">I agree to the <a href="#">terms and conditions</a> <span
+                    class="text-danger">*</span></label>
+                <div class="invalid-feedback">You must agree to the terms and conditions.</div>
+              </div>
+              <div class="text-center">
+                <button type="submit" class="btn btn-primary">Submit Booking</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-body text-center p-5">
+            <div class="mb-4">
+              <i class="fas fa-check-circle text-success" style="font-size: 5rem;"></i>
+            </div>
+            <h3 class="mb-3">Booking Confirmed!</h3>
+            <p class="mb-4" id="success-message">Your trip has been successfully booked. We'll contact you shortly with
+              the details.</p>
+            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+    <section class="py-8 bg-light" id="how-it-works">
+      <div class="container">
+        <div class="text-center mb-7">
+          <h5 class="text-secondary">PLAN YOUR TRIP</h5>
+          <h3 class="fw-bold font-cursive">How Travel Smart Works</h3>
+          <p class="w-lg-50 mx-auto">Discover Pakistan in just 3 simple steps with our comprehensive travel platform</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow">
+              <div class="card-body text-center p-4">
+                <div
+                  class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4"
+                  style="width: 80px; height: 80px;">
+                  <span class="text-light fs-2 fw-bold">1</span>
+                </div>
+                <h4>Explore Destinations</h4>
+                <p>Browse our verified Pakistani destinations with detailed guides, photos, and local insights</p>
+                <ul class="text-start ps-4">
+                  <li>Detailed location profiles</li>
+                  <li>Seasonal recommendations</li>
+                  <li>Cultural guidelines</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center p-4">
+                <div
+                  class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4"
+                  style="width: 80px; height: 80px;">
+                  <span class="text-light fs-2 fw-bold">2</span>
+                </div>
+                <h4>Plan Your Itinerary</h4>
+                <p>Customize your perfect trip with our planning tools</p>
+                <ul class="text-start ps-4">
+                  <li>Accommodation comparisons</li>
+                  <li>Transportation options</li>
+                  <li>Activity suggestions</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center p-4">
+                <div
+                  class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4"
+                  style="width: 80px; height: 80px;">
+                  <span class="text-light fs-2 fw-bold">3</span>
+                </div>
+                <h4>Travel Confidently</h4>
+                <p>Get real-time support during your Pakistani adventure</p>
+                <ul class="text-start ps-4">
+                  <li>Local emergency contacts</li>
+                  <li>Weather updates</li>
+                  <li>Cultural tips</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-6">
+          <a href="#destination" class="btn btn-primary btn-lg px-5">Start Exploring</a>
+        </div>
+      </div>
+    </section>
+
+
+
+
+    <section class="py-8" id="reviews">
+      <div class="container">
+        <div class="text-center mb-7">
+          <h5 class="text-secondary">TRAVELER EXPERIENCES</h5>
+          <h3 class="fw-bold font-cursive">What Our Users Say</h3>
+          <p>Real feedback from travelers who explored Pakistan with our guides</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <img src="https://randomuser.me/api/portraits/women/32.jpg" class="rounded-circle me-3" width="60"
+                    alt="User">
+                  <div>
+                    <h5 class="mb-0">Ayesha Khan</h5>
+                    <div class="text-warning small">
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                    </div>
+                  </div>
+                </div>
+                <p>"Travel Smart's Hunza Valley guide was incredibly accurate. The accommodation recommendations saved
+                  us from tourist traps!"</p>
+                <div class="text-muted small">Visited: Hunza Valley • July 2023</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <img src="https://randomuser.me/api/portraits/men/45.jpg" class="rounded-circle me-3" width="60"
+                    alt="User">
+                  <div>
+                    <h5 class="mb-0">Ali Raza</h5>
+                    <div class="text-warning small">
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star-half-alt"></i>
+                    </div>
+                  </div>
+                </div>
+                <p>"The transport details for Skardu were spot on. We navigated the journey from Islamabad without any
+                  hiccups."</p>
+                <div class="text-muted small">Visited: Skardu • May 2023</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <img src="https://randomuser.me/api/portraits/women/68.jpg" class="rounded-circle me-3" width="60"
+                    alt="User">
+                  <div>
+                    <h5 class="mb-0">Fatima Ahmed</h5>
+                    <div class="text-warning small">
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                    </div>
+                  </div>
+                </div>
+                <p>"The cultural tips for Lahore helped us respect local customs while enjoying the amazing food scene."
+                </p>
+                <div class="text-muted small">Visited: Lahore • March 2023</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review Form -->
+        <div class="card mt-6 border-0 shadow-sm">
+          <div class="card-body p-5">
+            <h4 class="text-center mb-4">Share Your Experience</h4>
+            <form id="review-form" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="review-name" class="form-label">Full Name *</label>
+                  <input type="text" class="form-control" id="review-name" required>
+                  <div class="invalid-feedback">Please provide your name</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="review-email" class="form-label">Email *</label>
+                  <input type="email" class="form-control" id="review-email" required>
+                  <div class="invalid-feedback">Please provide a valid email</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="review-location" class="form-label">Location Visited *</label>
+                  <select class="form-select" id="review-location" required>
+                    <option value="">Select location</option>
+                    <option>Hunza Valley</option>
+                    <option>Skardu</option>
+                    <option>Lahore</option>
+                    <option>Karachi</option>
+                    <option>Islamabad</option>
+                    <option>Swat Valley</option>
+                    <option>Other</option>
+                  </select>
+                  <div class="invalid-feedback">Please select a location</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="review-rating" class="form-label">Rating *</label>
+                  <select class="form-select" id="review-rating" required>
+                    <option value="">Select rating</option>
+                    <option>5 Stars</option>
+                    <option>4 Stars</option>
+                    <option>3 Stars</option>
+                    <option>2 Stars</option>
+                    <option>1 Star</option>
+                  </select>
+                  <div class="invalid-feedback">Please select a rating</div>
+                </div>
+                <div class="col-12">
+                  <label for="review-message" class="form-label">Your Review *</label>
+                  <textarea class="form-control" id="review-message" rows="4" required></textarea>
+                  <div class="invalid-feedback">Please write your review</div>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="review-consent" required>
+                    <label class="form-check-label" for="review-consent">
+                      I consent to having my review published on Travel Smart *
+                    </label>
+                    <div class="invalid-feedback">You must agree to submit a review</div>
+                  </div>
+                </div>
+                <div class="col-12 text-center">
+                  <button type="submit" class="btn btn-primary px-5">Submit Review</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="py-8 bg-light" id="about">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-5 mb-lg-0">
+            <div class="pe-lg-5">
+              <h5 class="text-secondary">OUR STORY</h5>
+              <h2 class="mb-4 fw-bold">About Travel Smart Pakistan</h2>
+              <p class="mb-4">Founded in 2023 by a team of passionate Pakistani travelers, Travel Smart was born from
+                the need for reliable, locally-sourced travel information about Pakistan's diverse destinations.</p>
+              <p class="mb-5">We're committed to promoting sustainable tourism in Pakistan while helping travelers
+                discover our country's breathtaking landscapes, rich culture, and warm hospitality.</p>
+              <div class="d-flex align-items-center">
+                <div class="d-flex">
+                  <div class="me-4">
+                    <h3 class="text-primary mb-1 fw-bold">50+</h3>
+                    <p class="mb-0 fw-medium">Pakistani Destinations</p>
+                  </div>
+                  <div>
+                    <h3 class="text-primary mb-1 fw-bold">100%</h3>
+                    <p class="mb-0 fw-medium">Locally Verified</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="position-relative">
+              <img class="img-fluid rounded-3 w-100" src="assets/img/hero/hero.png" alt="Travel Smart Team">
+              <div class="position-absolute bottom-0 end-0 p-4 bg-white rounded shadow"
+                style="width: 80%; transform: translate(25px, 25px);">
+                <h5>Our Mission</h5>
+                <p class="mb-0">To make Pakistani travel planning effortless while promoting responsible tourism that
+                  benefits local communities.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <section class="py-8" id="contact">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center mb-5">
+            <h5 class="text-secondary">GET IN TOUCH</h5>
+            <h2 class="mb-3 fw-bold">Contact Travel Smart</h2>
+            <p class="mb-0">Have questions about a destination or need help planning your Pakistani adventure? Our team
+              is here to help!</p>
+          </div>
+        </div>
+
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body p-5">
+                <div class="mb-4">
+                  <div
+                    class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                    style="width: 60px; height: 60px;">
+                    <i class="fas fa-map-marker-alt text-light fs-4"></i>
+                  </div>
+                  <h5>Our Office</h5>
+                  <p class="mb-0 text-secondary">123 Travel Street, Blue Area<br>Islamabad, Pakistan</p>
+                </div>
+                <div class="mb-4">
+                  <div
+                    class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                    style="width: 60px; height: 60px;">
+                    <i class="fas fa-phone-alt text-light fs-4"></i>
+                  </div>
+                  <h5>Call Us</h5>
+                  <p class="mb-0 text-secondary">+92 51 1234567<br>Mon-Fri: 9am-6pm PKT</p>
+                </div>
+                <div class="mb-4">
+                  <div
+                    class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                    style="width: 60px; height: 60px;">
+                    <i class="fas fa-envelope text-light fs-4"></i>
+                  </div>
+                  <h5>Email Us</h5>
+                  <p class="mb-0 text-secondary">info@travelsmart.pk<br>support@travelsmart.pk</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body p-5">
+                <form id="contact-form" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="contact-name" class="form-label">Full Name *</label>
+                      <input type="text" class="form-control" id="contact-name" required>
+                      <div class="invalid-feedback">Please enter your name</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="contact-email" class="form-label">Email *</label>
+                      <input type="email" class="form-control" id="contact-email" required>
+                      <div class="invalid-feedback">Please enter a valid email</div>
+                    </div>
+                    <div class="col-12">
+                      <label for="contact-subject" class="form-label">Subject *</label>
+                      <input type="text" class="form-control" id="contact-subject" required>
+                      <div class="invalid-feedback">Please enter a subject</div>
+                    </div>
+                    <div class="col-12">
+                      <label for="contact-message" class="form-label">Message *</label>
+                      <textarea class="form-control" id="contact-message" rows="5" required></textarea>
+                      <div class="invalid-feedback">Please enter your message</div>
+                    </div>
+                    <div class="col-12">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="contact-newsletter">
+                        <label class="form-check-label" for="contact-newsletter">
+                          Subscribe to our travel newsletter
+                        </label>
+                      </div>
+                    </div>
+                    <div class="col-12 text-center">
+                      <button type="submit" class="btn btn-primary px-5">Send Message</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Box Style Sitemap Section -->
+    <section class="py-8 bg-light" id="sitemap">
+      <div class="container">
+        <div class="text-center mb-6">
+          <h3 class="fw-bold font-cursive">Sitemap</h3>
+          <p class="text-secondary">Visual representation of Travel Smart's content hierarchy</p>
+        </div>
+
+        <div class="sitemap-boxes">
+          <!-- Level 1 - Home -->
+          <div class="box-l1">
+            <div class="box-content">
+              <i class="fas fa-home"></i>
+              <span>Home</span>
+            </div>
+            <div class="connector-l1-l2"></div>
+          </div>
+
+          <!-- Level 2 - Main Sections -->
+          <div class="box-level-2">
+            <div class="box-l2">
+              <div class="box-content">
+                <i class="fas fa-concierge-bell"></i>
+                <span>Services</span>
+              </div>
+              <div class="connector-l2-l3"></div>
+            </div>
+
+            <div class="box-l2">
+              <div class="box-content">
+                <i class="fas fa-mountain"></i>
+                <span>Destinations</span>
+              </div>
+              <div class="connector-l2-l3"></div>
+            </div>
+
+            <div class="box-l2">
+              <div class="box-content">
+                <i class="fas fa-cogs"></i>
+                <span>How It Works</span>
+              </div>
+              <div class="connector-l2-l3"></div>
+            </div>
+
+            <div class="box-l2">
+              <div class="box-content">
+                <i class="fas fa-star"></i>
+                <span>Reviews</span>
+              </div>
+            </div>
+
+            <div class="box-l2">
+              <div class="box-content">
+                <i class="fas fa-info-circle"></i>
+                <span>About Us</span>
+              </div>
+              <div class="connector-l2-l3"></div>
+            </div>
+
+            <div class="box-l2">
+              <div class="box-content">
+                <i class="fas fa-envelope"></i>
+                <span>Contact</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Level 3 - Sub-sections -->
+          <div class="box-level-3">
+            <!-- Services Children -->
+            <div class="box-l3-col">
+              <div class="box-l3">
+                <div class="box-content">
+                  <i class="fas fa-map-marked-alt"></i>
+                  <a href="#service">Destination Guides</a>
+                </div>
+              </div>
+              <div class="box-l3">
+                <div class="box-content">
+                  <i class="fas fa-hotel"></i>
+                  <a href="#service">Accommodations</a>
+                </div>
+              </div>
+              <div class="box-l3">
+                <div class="box-content">
+                  <i class="fas fa-bus"></i>
+                  <a href="#service">Transport Options</a>
+                </div>
+              </div>
+              <div class="box-l3">
+                <div class="box-content">
+                  <i class="fas fa-hiking"></i>
+                  <a href="#service">Activities</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Destinations Children -->
+            <div class="box-l3-col">
+              <div class="box-l3">
+                <div class="box-content">
+                  <i class="fas fa-snowflake"></i>
+                  <a href="#destination">Northern Areas</a>
+                </div>
+              </div>
+              <div class="box-l3">
+                <div class="box-content">
+                  <i class="fas fa-mosque"></i>
+                  <a href="#destination">Cultural Cities</a>
+                </div>
+              </div>
+              <div class="box-l3">
+                <div class="box-content">
+                  <i class="fas fa-umbrella-beach"></i>
+                  <a href="#destination">Coastal Areas</a>
+                </div>
+              </div>
+              <div class="box-l3">
+                <div class="box-content">
+                  <i class="fas fa-tree"></i>
+                  <a href="#destination">National Parks</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- How It Works Children -->
+            <div class="box-l3-col">
+              <div class="box-l3">
+                <div class="box-content">
+                  <i class="fas fa-search"></i>
+                  <a href="#how-it-works">Explore</a>
+                </div>
+              </div>
+              <div class="box-l3">
+                <div class="box-content">
+                  <i class="fas fa-calendar-check"></i>
+                  <a href="#how-it-works">Plan</a>
+                </div>
+              </div>
+              <div class="box-l3">
+                <div class="box-content">
+                  <i class="fas fa-plane-departure"></i>
+                  <a href="#how-it-works">Travel</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- About Us Children -->
+            <div class="box-l3-col">
+              <div class="box-l3">
+                <div class="box-content">
+                  <i class="fas fa-history"></i>
+                  <a href="#about">Our Story</a>
+                </div>
+              </div>
+              <div class="box-l3">
+                <div class="box-content">
+                  <i class="fas fa-users"></i>
+                  <a href="#about">Our Team</a>
+                </div>
+              </div>
+              <div class="box-l3">
+                <div class="box-content">
+                  <i class="fas fa-bullseye"></i>
+                  <a href="#about">Mission</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <div class="py-5 text-center">
+      <p class="mb-0 text-secondary fs--1 fw-medium">All rights reserved | ✈️ <a href="index.html">Travel Smart</a> 🌴
+      </p>
+    </div>
+  </main>
+
+  <script src="vendors/@popperjs/popper.min.js"></script>
+  <script src="vendors/bootstrap/bootstrap.min.js"></script>
+  <script src="vendors/is/is.min.js"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=window.scroll"></script>
+  <script src="vendors/fontawesome/all.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Volkhov:wght@700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script id="destinations-data" type="application/json">
+{
+    "destinations": [
+        {
+            "id": 1,
+            "name": "Hunza Valley",
+            "price": "$800",
+            "duration": "7 Days",
+            "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/d5/1c/94/passu-valley-hunza-valley.jpg?w=1200&h=-1&s=1",
+            "description": "Stunning mountain scenery with the iconic Rakaposhi peak, known for its hospitality and apricot blossoms.",
+            "bestTime": "April to October",
+            "accommodations": [
+                {"type": "Hotel", "name": "Hunza Serena Inn", "rating": "4.5"},
+                {"type": "Guest House", "name": "Eagle's Nest", "rating": "4.2"}
+            ],
+            "transport": [
+                {"type": "Flight", "details": "Islamabad to Gilgit (1 hour)"},
+                {"type": "Road", "details": "Gilgit to Hunza (2 hours)"}
+            ],
+            "activities": ["Trekking", "Cultural tours", "Photography"]
+        },
+        {
+            "id": 2,
+            "name": "Skardu",
+            "price": "$750",
+            "duration": "6 Days",
+            "image": "https://exploreskardu.com/wp-content/uploads/2025/01/Skardu-in-summer.jpg",
+            "description": "Gateway to the world's highest mountains including K2, with breathtaking landscapes and lakes.",
+            "bestTime": "May to September",
+            "accommodations": [
+                {"type": "Resort", "name": "Shangrila Resort", "rating": "4.7"},
+                {"type": "Hotel", "name": "K2 Motel", "rating": "3.9"}
+            ],
+            "transport": [
+                {"type": "Flight", "details": "Islamabad to Skardu (1 hour)"},
+                {"type": "Road", "details": "Islamabad to Skardu (20 hours)"}
+            ],
+            "activities": ["Jeep safaris", "Lake visits", "Mountain viewing"]
+        },
+        {
+            "id": 3,
+            "name": "Swat Valley",
+            "price": "$600",
+            "duration": "5 Days",
+            "image": "https://upload.wikimedia.org/wikipedia/commons/9/96/Mahodand_l.jpg",
+            "description": "Known as the 'Switzerland of Pakistan' with lush green valleys, rivers and Buddhist heritage sites.",
+            "bestTime": "March to November",
+            "accommodations": [
+                {"type": "Hotel", "name": "Swat Serena Hotel", "rating": "4.6"},
+                {"type": "Guest House", "name": "White Palace", "rating": "4.0"}
+            ],
+            "transport": [
+                {"type": "Road", "details": "Islamabad to Swat (4 hours)"}
+            ],
+            "activities": ["Sightseeing", "Hiking", "Cultural tours"]
+        },
+        {
+            "id": 4,
+            "name": "Naran & Kaghan",
+            "price": "$700",
+            "duration": "6 Days",
+            "image": "https://www.visitswatvalley.com/images/naran-kaghan.jpg",
+            "description": "Beautiful valleys with alpine forests, lakes and the famous Saif-ul-Malook Lake.",
+            "bestTime": "May to September",
+            "accommodations": [
+                {"type": "Hotel", "name": "PTDC Motel", "rating": "3.8"},
+                {"type": "Guest House", "name": "Green Valley", "rating": "4.1"}
+            ],
+            "transport": [
+                {"type": "Road", "details": "Islamabad to Naran (6 hours)"}
+            ],
+            "activities": ["Boating", "Trekking", "Photography"]
+        },
+        {
+            "id": 5,
+            "name": "Murree & Galiat",
+            "price": "$500",
+            "duration": "4 Days",
+            "image": "https://cdn-blog.zameen.com/blog/wp-content/uploads/2020/10/Places-to-visit-in-Galiyat-D-09-10-1024x640.jpg",
+            "description": "Popular hill stations near Islamabad with cool climate and scenic views.",
+            "bestTime": "Year-round (snow in winter)",
+            "accommodations": [
+                {"type": "Hotel", "name": "Pearl Continental", "rating": "4.3"},
+                {"type": "Resort", "name": "Bhurban Resort", "rating": "4.5"}
+            ],
+            "transport": [
+                {"type": "Road", "details": "Islamabad to Murree (1.5 hours)"}
+            ],
+            "activities": ["Hiking", "Shopping", "Sightseeing"]
+        },
+        {
+            "id": 6,
+            "name": "Lahore",
+            "price": "$550",
+            "duration": "5 Days",
+            "image": "https://miro.medium.com/v2/1*LmmUY4wp36n_jcM-9INhLA.jpeg",
+            "description": "Cultural heart of Pakistan with Mughal architecture, food streets and vibrant bazaars.",
+            "bestTime": "October to March",
+            "accommodations": [
+                {"type": "Hotel", "name": "Nishat Hotel", "rating": "4.8"},
+                {"type": "Guest House", "name": "Old City Guesthouse", "rating": "4.4"}
+            ],
+            "transport": [
+                {"type": "Flight", "details": "From major cities"},
+                {"type": "Road", "details": "Islamabad to Lahore (4 hours)"}
+            ],
+            "activities": ["Historical tours", "Food tours", "Shopping"]
+        },
+        {
+            "id": 7,
+            "name": "Karachi",
+            "price": "$600",
+            "duration": "5 Days",
+            "image": "https://theleadmarketing.com/wp-content/uploads/2023/06/header-image.jpg",
+            "description": "Pakistan's largest city with beaches, historical sites and vibrant food scene.",
+            "bestTime": "November to February",
+            "accommodations": [
+                {"type": "Hotel", "name": "Marriott", "rating": "4.7"},
+                {"type": "Resort", "name": "Beach Luxury", "rating": "4.3"}
+            ],
+            "transport": [
+                {"type": "Flight", "details": "From all major cities"}
+            ],
+            "activities": ["Beach visits", "Historical tours", "Food tours"]
+        },
+        {
+            "id": 8,
+            "name": "Islamabad",
+            "price": "$500",
+            "duration": "4 Days",
+            "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/King_Faisal_Mosque.jpg/1200px-King_Faisal_Mosque.jpg",
+            "description": "Modern capital city with Margalla Hills, museums and diplomatic enclave.",
+            "bestTime": "Year-round",
+            "accommodations": [
+                {"type": "Hotel", "name": "Serena Hotel", "rating": "4.9"},
+                {"type": "Guest House", "name": "Hill View", "rating": "4.2"}
+            ],
+            "transport": [
+                {"type": "Flight", "details": "International and domestic"},
+                {"type": "Road", "details": "Connected to all major cities"}
+            ],
+            "activities": ["Hiking", "Museum visits", "Shopping"]
+        },
+        {
+            "id": 9,
+            "name": "Fairy Meadows",
+            "price": "$850",
+            "duration": "7 Days",
+            "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Nanga_Parbat_The_Killer_Mountain.jpg/1200px-Nanga_Parbat_The_Killer_Mountain.jpg",
+            "description": "Grassland with spectacular views of Nanga Parbat, the world's 9th highest mountain.",
+            "bestTime": "May to September",
+            "accommodations": [
+                {"type": "Camp", "name": "Fairy Meadows Camps", "rating": "4.0"},
+                {"type": "Hut", "name": "Nanga Parbat View", "rating": "3.8"}
+            ],
+            "transport": [
+                {"type": "Road", "details": "Islamabad to Raikot Bridge (10 hours)"},
+                {"type": "Jeep", "details": "Raikot to Tato (3 hours)"},
+                {"type": "Hike", "details": "Tato to Fairy Meadows (3 hours)"}
+            ],
+            "activities": ["Trekking", "Camping", "Photography"]
+        },
+        {
+            "id": 10,
+            "name": "Chitral & Kalash",
+            "price": "$900",
+            "duration": "8 Days",
+            "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/On_the_way_to_Kalash_Valley_Chitral_Pakistan.jpg/512px-On_the_way_to_Kalash_Valley_Chitral_Pakistan.jpg",
+            "description": "Unique culture of Kalash people and stunning mountain scenery.",
+            "bestTime": "May to October",
+            "accommodations": [
+                {"type": "Hotel", "name": "Chitral Inn", "rating": "3.9"},
+                {"type": "Guest House", "name": "Kalash Guesthouse", "rating": "4.1"}
+            ],
+            "transport": [
+                {"type": "Flight", "details": "Islamabad to Chitral (1 hour)"},
+                {"type": "Road", "details": "Islamabad to Chitral (12 hours)"}
+            ],
+            "activities": ["Cultural tours", "Hiking", "Festivals"]
+        },
+        {
+            "id": 11,
+            "name": "Neelum Valley",
+            "price": "$650",
+            "duration": "6 Days",
+            "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Nanga_Parbat_The_Killer_Mountain.jpg/1200px-Nanga_Parbat_The_Killer_Mountain.jpg ",
+            "description": "Stunning valley in Azad Kashmir with rivers, forests and mountain views.",
+            "bestTime": "April to October",
+            "accommodations": [
+                {"type": "Hotel", "name": "Neelum View", "rating": "3.7"},
+                {"type": "Guest House", "name": "River Side", "rating": "4.0"}
+            ],
+            "transport": [
+                {"type": "Road", "details": "Islamabad to Neelum (4 hours)"}
+            ],
+            "activities": ["Sightseeing", "Hiking", "Photography"]
+        },
+        {
+            "id": 12,
+            "name": "Shogran",
+            "price": "$550",
+            "duration": "5 Days",
+            "image": "https://pix10.agoda.net/hotelImages/32342578/0/43997eeebc21264538a757404faa5abc.jpeg?s=414x232&ar=16x9",
+            "description": "Beautiful hill station with meadows and views of Makra Peak.",
+            "bestTime": "May to September",
+            "accommodations": [
+                {"type": "Hotel", "name": "Shogran Resort", "rating": "3.9"},
+                {"type": "Hut", "name": "Makra View", "rating": "3.8"}
+            ],
+            "transport": [
+                {"type": "Road", "details": "Islamabad to Shogran (5 hours)"}
+            ],
+            "activities": ["Hiking", "Horse riding", "Sightseeing"]
+        },
+        {
+            "id": 13,
+            "name": "Malam Jabba",
+            "price": "$700",
+            "duration": "5 Days",
+            "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/b9/bc/37/malam-jabba.jpg?w=1200&h=-1&s=1",
+            "description": "Pakistan's premier ski resort with slopes and chair lifts.",
+            "bestTime": "December to March (snow season)",
+            "accommodations": [
+                {"type": "Resort", "name": "Malam Jabba Resort", "rating": "4.2"},
+                {"type": "Hotel", "name": "Ski Lodge", "rating": "3.9"}
+            ],
+            "transport": [
+                {"type": "Road", "details": "Islamabad to Malam Jabba (6 hours)"}
+            ],
+            "activities": ["Skiing", "Snowboarding", "Winter sports"]
+        },
+        {
+            "id": 14,
+            "name": "Mohenjo-Daro",
+            "price": "$600",
+            "duration": "4 Days",
+            "image": "https://stdc.gos.pk/wp-content/uploads/2024/10/Mohenjo-Daro-Canvas-2-16x20-copies-scaled.jpg",
+            "description": "Ancient Indus Valley Civilization archaeological site.",
+            "bestTime": "October to March",
+            "accommodations": [
+                {"type": "Hotel", "name": "Archaeology Rest House", "rating": "3.5"},
+                {"type": "Guest House", "name": "Indus View", "rating": "3.8"}
+            ],
+            "transport": [
+                {"type": "Flight", "details": "Karachi to Mohenjo-Daro (1 hour)"},
+                {"type": "Road", "details": "Karachi to Mohenjo-Daro (5 hours)"}
+            ],
+            "activities": ["Historical tours", "Museum visits"]
+        },
+        {
+            "id": 15,
+            "name": "Gwadar",
+            "price": "$750",
+            "duration": "5 Days",
+            "image": "https://thedailycpec.com/wp-content/uploads/2025/08/1746186494_md1-1.jpg",
+            "description": "Coastal city with beaches and the emerging deep sea port.",
+            "bestTime": "October to April",
+            "accommodations": [
+                {"type": "Hotel", "name": "Gwadar Pearl", "rating": "4.0"},
+                {"type": "Resort", "name": "Beach View", "rating": "4.2"}
+            ],
+            "transport": [
+                {"type": "Flight", "details": "Karachi to Gwadar (1.5 hours)"},
+                {"type": "Road", "details": "Karachi to Gwadar (8 hours)"}
+            ],
+            "activities": ["Beach visits", "Boat rides", "Fishing"]
+        },
+        {
+            "id": 16,
+            "name": "Ziarat",
+            "price": "$550",
+            "duration": "4 Days",
+            "image": "https://lh5.googleusercontent.com/proxy/muRXKMX7UHPDUdabcTAnDPJibKBfhltqFoAIIMz8XNl-EQ3ZPS7YDzkLpa8UVf8FSGS5g5lBNN28-9X9f-I4z-jjkuQWGFYqfEB7BGzrus3-oHXeEZXz9u7_d5R-jOH49As0K7k",
+            "description": "Hill station with juniper forests and Quaid-e-Azam's residency.",
+            "bestTime": "May to September",
+            "accommodations": [
+                {"type": "Hotel", "name": "Ziarat Residency", "rating": "3.9"},
+                {"type": "Guest House", "name": "Juniper View", "rating": "4.0"}
+            ],
+            "transport": [
+                {"type": "Road", "details": "Quetta to Ziarat (2 hours)"}
+            ],
+            "activities": ["Hiking", "Historical tours", "Nature walks"]
+        },
+        {
+            "id": 17,
+            "name": "Katas Raj Temples",
+            "price": "$500",
+            "duration": "3 Days",
+            "image": "https://www.pakistanhc.lk/wp-content/uploads/2018/10/Katas-Raj-Temple-960x640.jpg",
+            "description": "Ancient Hindu temple complex with sacred pond.",
+            "bestTime": "October to March",
+            "accommodations": [
+                {"type": "Hotel", "name": "Chakwal Inn", "rating": "3.7"},
+                {"type": "Guest House", "name": "Temple View", "rating": "3.8"}
+            ],
+            "transport": [
+                {"type": "Road", "details": "Islamabad to Katas Raj (2.5 hours)"}
+            ],
+            "activities": ["Historical tours", "Photography"]
+        },
+        {
+            "id": 18,
+            "name": "Deosai Plains",
+            "price": "$800",
+            "duration": "7 Days",
+            "image": "https://nust.edu.pk/wp-content/uploads/2023/04/deosai-scaled.jpg",
+            "description": "High altitude plateau known as the 'Land of Giants' with unique wildlife.",
+            "bestTime": "June to September",
+            "accommodations": [
+                {"type": "Camp", "name": "Deosai Camps", "rating": "3.8"},
+                {"type": "Hut", "name": "Sheosar Lake View", "rating": "3.9"}
+            ],
+            "transport": [
+                {"type": "Road", "details": "Skardu to Deosai (4 hours)"}
+            ],
+            "activities": ["Wildlife viewing", "Camping", "Photography"]
+        },
+        {
+            "id": 19,
+            "name": "Baltoro Glacier",
+            "price": "$1200",
+            "duration": "10 Days",
+            "image": "https://adventureplanners.net/wp-content/uploads/2023/01/Baltoro-Glacier-in-pakistan.jpg",
+            "description": "One of the longest glaciers outside polar regions, route to K2 base camp.",
+            "bestTime": "June to August",
+            "accommodations": [
+                {"type": "Camp", "name": "Base Camp Tents", "rating": "3.5"}
+            ],
+            "transport": [
+                {"type": "Flight", "details": "Islamabad to Skardu (1 hour)"},
+                {"type": "Jeep", "details": "Skardu to Askole (6 hours)"},
+                {"type": "Trek", "details": "Askole to Glacier (3 days)"}
+            ],
+            "activities": ["Trekking", "Mountaineering", "Photography"]
+        },
+        {
+            "id": 20,
+            "name": "Ranikot Fort",
+            "price": "$550",
+            "duration": "4 Days",
+            "image": "https://d34vm3j4h7f97z.cloudfront.net/original/3X/1/5/15b791ca75f93d11839cf7add7615eaa3e65fd78.jpeg",
+            "description": "The Great Wall of Sindh, one of the largest forts in the world.",
+            "bestTime": "October to March",
+            "accommodations": [
+                {"type": "Hotel", "name": "Sann Rest House", "rating": "3.5"},
+                {"type": "Guest House", "name": "Fort View", "rating": "3.7"}
+            ],
+            "transport": [
+                {"type": "Road", "details": "Karachi to Ranikot (4 hours)"}
+            ],
+            "activities": ["Historical tours", "Photography"]
+        }
+    ]
+}
+</script>
+<script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const destinationsData = JSON.parse(document.getElementById('destinations-data').textContent);
+      const destinationsContainer = document.getElementById('destinations-container');
+      const viewAllBtn = document.getElementById('view-all-btn');
+      const searchInput = document.getElementById('search-input');
+      const sortSelect = document.getElementById('sort-select');
+      const filterSelect = document.getElementById('filter-select');
+      const bookingForm = document.getElementById('booking-form');
+
+      let showAll = false;
+      const initialDisplayCount = 6;
+      let currentDestinations = [];
+
+      function renderDestinations(destinations = destinationsData.destinations) {
+        destinationsContainer.innerHTML = '';
+        currentDestinations = destinations;
+
+        const displayDestinations = showAll
+          ? currentDestinations
+          : currentDestinations.slice(0, initialDisplayCount);
+
+        if (displayDestinations.length === 0) {
+          destinationsContainer.innerHTML = `
+                <div class="col-12 text-center py-5">
+                    <h4>No destinations found matching your criteria</h4>
+                    <button class="btn btn-link" onclick="resetFilters()">Reset filters</button>
+                </div>
+            `;
+          return;
+        }
+
+        displayDestinations.forEach(destination => {
+          const card = document.createElement('div');
+          card.className = 'col-md-4 mb-4';
+
+          // Create accommodations list
+          const accommodationsList = destination.accommodations.map(acc =>
+            `<li>${acc.type}: ${acc.name} (${acc.rating}★)</li>`
+          ).join('');
+
+          // Create transport list
+          const transportList = destination.transport.map(trans =>
+            `<li>${trans.type}: ${trans.details}</li>`
+          ).join('');
+
+          // Create activities list
+          const activitiesList = destination.activities.map(act =>
+            `<span class="badge bg-secondary me-1 mb-1">${act}</span>`
+          ).join('');
+
+          card.innerHTML = `
+                <div class="card overflow-hidden shadow h-100">
+                    <img class="card-img-top" src="${destination.image}" alt="${destination.name}" style="height: 200px; object-fit: cover;"/>
+                    <div class="card-body py-4 px-3">
+                        <div class="d-flex flex-column flex-lg-row justify-content-between mb-3">
+                            <h4 class="text-secondary fw-medium">
+                                <a class="link-900 text-decoration-none stretched-link" href="#!" data-bs-toggle="modal" data-bs-target="#destinationModal-${destination.id}">
+                                    ${destination.name}
+                                </a>
+                            </h4>
+                            <span class="fs-1 fw-medium">${destination.price}</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <img src="assets/img/dest/navigation.svg" style="margin-right: 14px" width="20" alt="navigation"/>
+                            <span class="fs-0 fw-medium">${destination.duration}</span>
+                        </div>
+                        <p class="small mb-3">${destination.description}</p>
+                        <div class="mb-2">
+                            <strong>Best Time:</strong> ${destination.bestTime}
+                        </div>
+                        <div class="text-center mt-3">
+                            <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#destinationModal-${destination.id}">
+                                View Details
+                            </button>
+                            <button class="btn btn-sm btn-success ms-2 book-now-btn" 
+                                    data-destination="${destination.name}" 
+                                    data-price="${destination.price}"
+                                    data-id="${destination.id}">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Destination Modal -->
+                <div class="modal fade" id="destinationModal-${destination.id}" tabindex="-1" aria-labelledby="destinationModalLabel-${destination.id}" aria-hidden="true">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="destinationModalLabel-${destination.id}">${destination.name}</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <img src="${destination.image}" class="img-fluid rounded mb-3" alt="${destination.name}">
+                                        <h5>Package Details</h5>
+                                        <p><strong>Price:</strong> ${destination.price}</p>
+                                        <p><strong>Duration:</strong> ${destination.duration}</p>
+                                        <p><strong>Best Time to Visit:</strong> ${destination.bestTime}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5>Description</h5>
+                                        <p>${destination.description}</p>
+                                        
+                                        <h5 class="mt-4">Accommodations</h5>
+                                        <ul>${accommodationsList}</ul>
+                                        
+                                        <h5 class="mt-4">Transport Options</h5>
+                                        <ul>${transportList}</ul>
+                                        
+                                        <h5 class="mt-4">Activities</h5>
+                                        <div>${activitiesList}</div>
+                                        
+                                        <div class="text-center mt-4">
+                                            <button class="btn btn-primary book-now-btn" 
+                                                    data-destination="${destination.name}" 
+                                                    data-price="${destination.price}"
+                                                    data-id="${destination.id}"
+                                                    data-bs-dismiss="modal">
+                                                Book This Trip
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+          destinationsContainer.appendChild(card);
+        });
+
+        viewAllBtn.textContent = showAll ? 'Show Less' : 'View All Destinations';
+        viewAllBtn.style.display = currentDestinations.length > initialDisplayCount ? 'inline-block' : 'none';
+
+        document.querySelectorAll('.book-now-btn').forEach(button => {
+          button.addEventListener('click', function () {
+            const destinationName = this.getAttribute('data-destination');
+            const destinationPrice = this.getAttribute('data-price');
+
+            document.getElementById('destination-name').value = destinationName;
+            document.getElementById('package-price').value = destinationPrice;
+
+            const today = new Date();
+            const nextWeek = new Date();
+            nextWeek.setDate(today.getDate() + 7);
+
+            document.getElementById('start-date').valueAsDate = today;
+            document.getElementById('end-date').valueAsDate = nextWeek;
+
+            const bookingModal = new bootstrap.Modal(document.getElementById('bookingModal'));
+            bookingModal.show();
+          });
+        });
+      }
+
+      function filterDestinations() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const filterValue = filterSelect.value;
+
+        let filtered = destinationsData.destinations.filter(destination => {
+          const matchesSearch = destination.name.toLowerCase().includes(searchTerm) ||
+            destination.description.toLowerCase().includes(searchTerm) ||
+            destination.activities.some(act => act.toLowerCase().includes(searchTerm));
+
+          const matchesFilter = !filterValue ||
+            destination.activities.some(act =>
+              act.toLowerCase().includes(filterValue.toLowerCase()));
+
+          return matchesSearch && matchesFilter;
+        });
+
+        const sortValue = sortSelect.value;
+        if (sortValue) {
+          filtered.sort((a, b) => {
+            switch (sortValue) {
+              case 'price-low':
+                return parseFloat(a.price.replace('$', '')) - parseFloat(b.price.replace('$', ''));
+              case 'price-high':
+                return parseFloat(b.price.replace('$', '')) - parseFloat(a.price.replace('$', ''));
+              case 'duration-short':
+                return parseInt(a.duration) - parseInt(b.duration);
+              case 'duration-long':
+                return parseInt(b.duration) - parseInt(a.duration);
+              case 'name-asc':
+                return a.name.localeCompare(b.name);
+              case 'name-desc':
+                return b.name.localeCompare(a.name);
+              default:
+                return 0;
+            }
+          });
+        }
+
+        renderDestinations(filtered);
+      }
+
+      function resetFilters() {
+        searchInput.value = '';
+        sortSelect.value = '';
+        filterSelect.value = '';
+        renderDestinations();
+      }
+
+      renderDestinations();
+
+      viewAllBtn.addEventListener('click', function () {
+        showAll = !showAll;
+        renderDestinations(currentDestinations);
+
+        if (showAll) {
+          document.getElementById('destination').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      searchInput.addEventListener('input', filterDestinations);
+      sortSelect.addEventListener('change', filterDestinations);
+      filterSelect.addEventListener('change', filterDestinations);
+
+      bookingForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (this.checkValidity()) {
+          const destination = document.getElementById('destination-name').value;
+          const successMessage = `Thank you for booking ${destination}! Your booking details have been sent to your email.`;
+          document.getElementById('success-message').textContent = successMessage;
+
+          const bookingModal = bootstrap.Modal.getInstance(document.getElementById('bookingModal'));
+          bookingModal.hide();
+
+          const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+          successModal.show();
+
+          this.classList.remove('was-validated');
+          this.reset();
+        } else {
+          this.classList.add('was-validated');
+        }
+      }, false);
+
+      document.getElementById('phone').addEventListener('input', function () {
+        const phoneRegex = /^[0-9]{10,15}$/;
+        if (!phoneRegex.test(this.value)) {
+          this.setCustomValidity('Please enter a valid phone number (10-15 digits)');
+        } else {
+          this.setCustomValidity('');
+        }
+      });
+
+      document.getElementById('start-date').addEventListener('change', function () {
+        const endDate = document.getElementById('end-date');
+        if (this.value && endDate.value && this.value > endDate.value) {
+          endDate.value = '';
+        }
+      });
+
+      document.getElementById('end-date').addEventListener('change', function () {
+        const startDate = document.getElementById('start-date');
+        if (this.value && startDate.value && this.value < startDate.value) {
+          this.setCustomValidity('End date must be after start date');
+        } else {
+          this.setCustomValidity('');
+        }
+      });
+
+      window.resetFilters = resetFilters;
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const Swal = window.Swal;
+
+      const reviewForm = document.getElementById('review-form');
+      if (reviewForm) {
+        reviewForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+
+          if (!this.checkValidity()) {
+            this.classList.add('was-validated');
+            return;
+          }
+
+          const formData = new FormData(this);
+          const reviewLocation = formData.get('review-location');
+
+          Swal.fire({
+            title: 'Review Submitted!',
+            html: `Thank you for sharing your experience about <strong>${reviewLocation}</strong>!<br><br>
+                      Your review will be published after verification.`,
+            icon: 'success',
+            confirmButtonText: 'Continue Exploring',
+            confirmButtonColor: '#3085d6',
+            backdrop: `
+                    rgba(0,0,123,0.4)
+                    url("/images/nyan-cat.gif")
+                    left top
+                    no-repeat
+                `,
+            timer: 5000,
+            timerProgressBar: true,
+            willClose: () => {
+              // Reset form
+              reviewForm.reset();
+              reviewForm.classList.remove('was-validated');
+            }
+          });
+        });
+      }
+
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+
+          if (!this.checkValidity()) {
+            this.classList.add('was-validated');
+            return;
+          }
+
+          const formData = new FormData(this);
+          const contactName = formData.get('contact-name');
+
+          Swal.fire({
+            title: 'Message Sent!',
+            html: `Thank you <strong>${contactName}</strong> for contacting Travel Smart!<br><br>
+                      Our team will respond to your inquiry within 24 hours.`,
+            icon: 'success',
+            showCancelButton: true,
+            confirmButtonText: 'Explore Destinations',
+            cancelButtonText: 'Close',
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            backdrop: `
+                    rgba(0,0,123,0.4)
+                    url("/images/nyan-cat.gif")
+                    left top
+                    no-repeat
+                `,
+            willClose: () => {
+              contactForm.reset();
+              contactForm.classList.remove('was-validated');
+            }
+          }).then((result) => {
+            if (result.isConfirmed) {
+              window.location.href = '#destination';
+            }
+          });
+        });
+      }
+
+      const emailFields = document.querySelectorAll('input[type="email"]');
+      emailFields.forEach(field => {
+        field.addEventListener('input', function () {
+          if (this.validity.typeMismatch) {
+            this.setCustomValidity('Please enter a valid email address');
+          } else {
+            this.setCustomValidity('');
+          }
+        });
+      });
+    });
+  </script>
+
+
+
+
+</body>
+
+</html>
